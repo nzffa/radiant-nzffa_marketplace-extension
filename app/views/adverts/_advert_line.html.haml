@@ -7,7 +7,7 @@
           = ad_type_badge(advert.categories.first) unless advert.categories.to_a.empty?
           %b.title= link_to h(advert.title), advert
           %br
-          =advert.reader.organisation if advert.reader
-          =advert.reader.region
+          =h advert.reader.organisation if advert.reader
+          =h advert.reader.region
           %span.ad_snippet
             = h advert.snippet

@@ -17,9 +17,9 @@
   %tbody
     -@adverts.each do |advert|
       %tr
-        %td=link_to advert.title, advert
-        %td=advert.categories.to_a.join(', ')
-        %td=advert.snippet
+        %td=link_to h(advert.title), advert
+        %td=h advert.categories.to_a.join(', ')
+        %td=h advert.snippet
         %td=advert.expires_on
         %td=link_to 'Extend', [:renew, advert], :method => :put, :confirm => "This will extend your advert expiry until #{1.month.from_now.to_date}"
         %td=link_to 'Edit', [:edit, advert]

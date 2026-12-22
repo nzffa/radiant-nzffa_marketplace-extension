@@ -5,19 +5,19 @@
 
 %p 
   %strong Author
-  =@advert.reader.name if @advert.reader
+  =h @advert.reader.name if @advert.reader
 %p 
   %strong Categories
-  =@advert.categories.join(', ')
+  =h @advert.categories.join(', ')
 %p 
   %strong Title
-  =@advert.title
+  =h @advert.title
 %p 
   %strong Body
   = make_pretty h(@advert.body)
 %p 
   %strong Price
-  =@advert.price
+  =h @advert.price
 %p 
   %strong Expires On
   =@advert.expires_on

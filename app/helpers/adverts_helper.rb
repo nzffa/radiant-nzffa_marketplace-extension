@@ -1,7 +1,7 @@
 module AdvertsHelper
   
   def ensure_http(address)
-    unless address =~ /^http:\/\//
+    unless address =~ /\Ahttps?:\/\//i
       'http://'+address.to_s
     else
       address
@@ -25,8 +25,8 @@ module AdvertsHelper
   end
 
 	def ad_type_badge(ad_type)
-		%Q{<span class="#{ ad_type.downcase.gsub(" ", "_") } ad_type">
-      #{ ad_type.titleize }
+		%Q{<span class="#{ h(ad_type.downcase.gsub(" ", "_")) } ad_type">
+      #{ h ad_type.titleize }
     </span>}
 	end
 end

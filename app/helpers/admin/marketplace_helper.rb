@@ -22,8 +22,8 @@ module Admin::MarketplaceHelper
   end
 
 	def ad_type_badge(ad_type)
-		%Q{<span class="#{ ad_type.downcase.gsub(" ", "_") } ad_type">
-      #{ ad_type }
+		%Q{<span class="#{ h(ad_type.downcase.gsub(" ", "_")) } ad_type">
+      #{ h ad_type }
     </span>}
 	end
 end

@@ -12,28 +12,28 @@
 
   %hr
 
-  %h2=advert.reader.organisation
+  %h2=h advert.reader.organisation
 
-  %p=advert.business_description
+  %p=h advert.business_description
 
   %p
     Region
-    =advert.reader.region
+    =h advert.reader.region
 
   %p
     Contact person:
-    =advert.reader.contact_person
+    =h advert.reader.contact_person
   %p
     Phone:
-    =advert.reader.phone
+    =h advert.reader.phone
 
   -if @advert.reader.fax.present?
     %p
       Fax:
-      =advert.reader.fax
+      =h advert.reader.fax
   %p
     Mobile:
-    =advert.reader.mobile
+    =h advert.reader.mobile
   %p
     Email:
     =mail_to(advert.reader.email)
@@ -41,10 +41,10 @@
   -if advert.reader.website.present?
     %p
       Website:
-      =link_to ensure_http(advert.reader.website), ensure_http(advert.reader.website)
+      =link_to h(ensure_http(advert.reader.website)), h(ensure_http(advert.reader.website))
 
-  %h3 Listings by #{advert.reader.organisation}
+  %h3 Listings by #{h advert.reader.organisation}
   %ul
     -@other_listings.each do |a|
       -next if a.is_company_listing? 
-      %li=link_to(a.title, advert_path(a))
+      %li=link_to(h(a.title), advert_path(a))
