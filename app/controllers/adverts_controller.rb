@@ -1,6 +1,12 @@
 class AdvertsController < MarketplaceController
   radiant_layout "fft"
 
+  # What the forms offer. Anything else a form sends is dropped, so an advert
+  # stays its owner's and only contact details are changed with a listing.
+  ADVERT_FIELDS = %w[title body image is_company_listing business_description] + Advert::SERIALIZED_COLUMNS
+  CONTACT_FIELDS = %w[organisation region contact_person phone fax mobile email website physical_address
+                      post_line1 post_line2 post_city post_country postcode]
+
   before_filter :load_company_listing, :only => [:my_adverts, :edit_company_listing]
   before_filter :load_advert, :only => [:edit, :update, :destroy, :renew, :email]
   before_filter :require_reader, :only => [:my_adverts, :new, :create, :edit, :update, :edit_company_listing, :renew]
@@ -54,7 +60,7 @@ class AdvertsController < MarketplaceController
     # Send empty select2 fields so the database is always updated
     Advert::SERIALIZED_COLUMNS.each{|attrib| params[:advert][attrib] ||= [] }
 
-    if @advert.update_attributes(params[:advert])
+    if @advert.update_attributes(advert_params)
       flash[:notice] = 'Advert was successfully updated.'
       if @advert.is_company_listing?
         redirect_to FFT_MEMBERS_AREA_PATH
@@ -71,8 +77,8 @@ class AdvertsController < MarketplaceController
   # in short: the nice way to write this works fine in dev but fails
   # mysteriously in production...
   def create
-    reader_attrs = params[:advert].delete(:reader_attributes)
-    @advert = Advert.new params[:advert]
+    reader_attrs = advert_params.delete(:reader_attributes)
+    @advert = Advert.new advert_params.except(:reader_attributes)
     @advert.reader = current_reader
 
     if @advert.is_company_listing?
@@ -104,6 +110,14 @@ class AdvertsController < MarketplaceController
 
   protected
 
+  def advert_params
+    given = params[:advert] || {}
+    allowed = given.dup.delete_if { |field, value| !ADVERT_FIELDS.include?(field.to_s) }
+    if contact = given[:reader_attributes]
+      allowed[:reader_attributes] = contact.dup.delete_if { |field, value| !(CONTACT_FIELDS + ['id']).include?(field.to_s) }
+    end
+    allowed
+  end
 
   def load_company_listing
     return unless current_reader
